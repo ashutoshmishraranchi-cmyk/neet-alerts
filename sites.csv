@@ -1,0 +1,45 @@
+state,authority,url,alerts,read_text,confidence
+All India,NTA (NEET UG),https://neet.nta.nic.in/,all,no,A
+All India,NTA (main site),https://nta.ac.in/,medical,no,B
+All India,NMC,https://www.nmc.org.in/,all,no,A
+All India,MCC (UG counselling),https://mcc.nic.in/ug-medical-counselling/,all,no,A
+Andaman and Nicobar Islands,Dept. of Higher Education (CCAP),https://collegeadmission.andaman.gov.in/,all,yes,A
+Andhra Pradesh,Dr NTR University of Health Sciences,https://drntr.uhsap.in/,medical,no,B
+Arunachal Pradesh,Directorate of Higher and Technical Education,https://apdhte.nic.in/,all,no,B
+Assam,Directorate of Medical Education,https://dme.assam.gov.in/,all,no,B
+Bihar,BCECE Board,https://bceceboard.bihar.gov.in/,medical,no,A
+Chandigarh,Government Medical College and Hospital,https://gmch.gov.in/,medical,no,B
+Chhattisgarh,Directorate of Medical Education,https://cgdme.in/,all,no,B
+Chhattisgarh,DME counselling portal,https://cgdme.admissions.nic.in/,all,no,B
+Dadra and Nagar Haveli and Daman and Diu,NAMO Medical admission portal,https://namomeriadmission.in/,all,yes,A
+Delhi,GGSIP University admissions,https://ipu.admissions.nic.in/,medical,no,B
+Delhi,"Faculty of Medical Sciences, DU",https://fmsc.du.ac.in/,all,no,B
+Goa,Directorate of Technical Education,https://dte.goa.gov.in/,medical,no,B
+Gujarat,ACPUGMEC,https://medadmgujarat.org/ug/home.aspx,all,yes,B
+Haryana,DMER / UHSR counselling portal,https://uhsrugcounselling.com/Notice,all,yes,A
+Haryana,DMER Haryana,https://dmer.haryana.gov.in/,medical,no,B
+Himachal Pradesh,Atal Medical and Research University,https://amruhp.ac.in/,medical,no,B
+Jammu and Kashmir,JKBOPEE,https://jkbopee.gov.in/,medical,no,B
+Jharkhand,JCECEB,https://jceceb.jharkhand.gov.in/,medical,no,A
+Karnataka,KEA,https://cetonline.karnataka.gov.in/kea/,medical,no,B
+Kerala,Commissioner for Entrance Examinations,https://cee.kerala.gov.in/,medical,no,B
+Ladakh,Health Services notifications,https://ladakh.gov.in/document-category/health-services/,medical,yes,A
+Lakshadweep,UT Administration,https://lakshadweep.gov.in/,medical,no,C
+Madhya Pradesh,Directorate of Medical Education,https://dme.mponline.gov.in/,all,yes,B
+Maharashtra,State CET Cell,https://cetcell.mahacet.org/,medical,no,B
+Manipur,DME medical counselling portal,https://manipurmc.mn.gov.in/,all,yes,A
+Meghalaya,DHS (Medical Education and Research),https://meghealth.gov.in/,medical,no,A
+Mizoram,Directorate of Higher and Technical Education,https://dhte.mizoram.gov.in/,medical,no,C
+Nagaland,Directorate of Technical Education,https://dte.nagaland.gov.in/,all,no,A
+Odisha,OJEE,https://ojee.nic.in/,medical,no,B
+Puducherry,CENTAC,https://centacpuducherry.in/,medical,yes,B
+Punjab,Baba Farid University of Health Sciences,https://bfuhs.ac.in/,medical,no,B
+Rajasthan,NEET UG Counselling Board,https://ug.neetrajasthan.com/,all,yes,A
+Rajasthan,Medical Education Department,https://medicaleducation.rajasthan.gov.in/me/,medical,no,B
+Sikkim,State Government portal,https://sikkim.gov.in/,medical,no,C
+Tamil Nadu,Selection Committee,https://tnmedicalselection.net/,all,yes,B
+Telangana,KNR University of Health Sciences,https://knruhs.telangana.gov.in/,medical,no,B
+Tripura,Tripura Medical Counselling Committee,https://trmcc.admissions.nic.in/,all,no,A
+Uttar Pradesh,DGME (UP NEET),https://upneet.gov.in/,all,yes,A
+Uttarakhand,HNB Medical Education University,https://hnbumu.ac.in/,medical,no,B
+West Bengal,WBMCC,https://wbmcc.nic.in/,all,no,B

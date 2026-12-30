@@ -1116,7 +1116,12 @@
 "32f1ee6aabeec0",
 "9276d1fdb1dea9",
 "c9ada9657b11a2",
-"84f0a75ee070b9"
+"84f0a75ee070b9",
+"91592614406f48",
+"53a8c1e879fa2f",
+"bf98ca704c8361",
+"6ab4a4c2c2b78a",
+"5931c66b39b588"
 ],
 "https://www.nmc.org.in/": [
 "d57b7c074f62b7",
@@ -8914,7 +8919,33 @@
 "https://news.google.com/rss/search?q=Uttarakhand%20NEET%20UG%20counselling%20when%3A4d&hl=en-IN&gl=IN&ceid=IN:en": []
 },
 "queue": [],
-"filtered": [],
+"filtered": [
+[
+"All India – NTA (main site)",
+"Read More",
+"https://nta.ac.in/Download/Notice/Notice_20261230211502.pdf"
+],
+[
+"All India – NTA (main site)",
+"Read More",
+"https://nta.ac.in/Download/Notice/Notice_20261230211416.pdf"
+],
+[
+"All India – NTA (main site)",
+"Read More",
+"https://nta.ac.in/Download/Notice/Notice_20261230211240.pdf"
+],
+[
+"All India – NTA (main site)",
+"Read More",
+"https://nta.ac.in/Download/Notice/Notice_20261230211053.pdf"
+],
+[
+"All India – NTA (main site)",
+"Read More",
+"https://nta.ac.in/Download/Notice/Notice_20261230203620.pdf"
+]
+],
 "status": {
 "https://collegeadmission.andaman.gov.in/": {
 "since": "30 Dec 19:32",

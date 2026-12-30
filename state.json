@@ -1331,7 +1331,45 @@
 "db46e498c7dd3d",
 "9c073f9772e554",
 "d6531de4273580",
-"94f51c8c2e7f08"
+"94f51c8c2e7f08",
+"8c304a378aaf78",
+"253cef2c030a68",
+"89541bda902f82",
+"79450352b6ae9d",
+"c11bb6beb7d322",
+"60b9e00141125a",
+"299a73a94fb6cc",
+"1974fe6384b4a4",
+"b06c13437b8b53",
+"d06ad4eea3b750",
+"86379b5d0e0f2a",
+"ecd8cc580c6840",
+"e65d0082f694f2",
+"a03f9a4f56e764",
+"23262d927c8140",
+"8d369b7eec730e",
+"0c73707e79a328",
+"a2844c34ad5d30",
+"a7903b69742b9d",
+"49d59b6b9beb97",
+"258f3f126cb13d",
+"7a64fee758e27a",
+"e1aa74b7c9d9f3",
+"ee0d17bcf15086",
+"71d74232d032e7",
+"6a0fd074f655f7",
+"b5edb4c9359581",
+"29683677e2411c",
+"9cccf76775b8ef",
+"88cb2238653e0b",
+"55e11da3ce6ea5",
+"13c8142458f4fe",
+"81e45289a8745f",
+"582d6eba2eb660",
+"e4d1f727df8d1c",
+"7945954b9915ad",
+"d6e8d2328af03e",
+"fdf5d2a522beb9"
 ],
 "https://mcc.nic.in/ug-medical-counselling/": [
 "d6e6b8f1a078fe",
@@ -4949,7 +4987,11 @@
 "9b220d4137a7c4",
 "6a10da43c613d3",
 "c757f19da925e4",
-"d606f91c8211f6"
+"d606f91c8211f6",
+"85bd7b7bd75146",
+"fb96ed36e8635e",
+"6dce1831f5ff26",
+"e93da133baae06"
 ],
 "https://ladakh.gov.in/document-category/health-services/": [
 "959cee8d5f4ff2",
@@ -8949,6 +8991,26 @@
 "All India – NTA (main site)",
 "Read More",
 "https://nta.ac.in/Download/Notice/Notice_20261230203620.pdf"
+],
+[
+"Kerala – Commissioner for Entrance Examinations",
+"ഹോം",
+"https://cee.kerala.gov.in/cee/index-ml.php?url=in"
+],
+[
+"Kerala – Commissioner for Entrance Examinations",
+"ഞങ്ങളെക്കുറിച്ച്",
+"https://cee.kerala.gov.in/cee/about-ml.php?url=ab"
+],
+[
+"Kerala – Commissioner for Entrance Examinations",
+"വിലാസം",
+"https://cee.kerala.gov.in/cee/contact-ml.php?url=co"
+],
+[
+"Kerala – Commissioner for Entrance Examinations",
+"വിവരാവകാശം",
+"https://cee.kerala.gov.in/cee/RTI-ml.php?url=rti"
 ]
 ],
 "status": {
@@ -8990,11 +9052,7 @@
 },
 "https://www.hnbumu.ac.in/": {
 "since": "30 Dec 20:04",
-"why": "could not connect; Chrome: no reply in time"
-},
-"https://amruhp.ac.in/": {
-"since": "30 Dec 23:06",
-"why": "could not connect; Chrome: no reply in time"
+"why": "site answered 404"
 }
 },
 "last_report": "2026-12-30",

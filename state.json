@@ -1326,7 +1326,12 @@
 "52398f712f3d50",
 "132a399f464d0c",
 "c7ae6cfadb02da",
-"886d120576ca9f"
+"886d120576ca9f",
+"9ad2304792715b",
+"db46e498c7dd3d",
+"9c073f9772e554",
+"d6531de4273580",
+"94f51c8c2e7f08"
 ],
 "https://mcc.nic.in/ug-medical-counselling/": [
 "d6e6b8f1a078fe",
@@ -8985,7 +8990,11 @@
 },
 "https://www.hnbumu.ac.in/": {
 "since": "30 Dec 20:04",
-"why": "site answered 404"
+"why": "could not connect; Chrome: no reply in time"
+},
+"https://amruhp.ac.in/": {
+"since": "30 Dec 23:06",
+"why": "could not connect; Chrome: no reply in time"
 }
 },
 "last_report": "2026-12-30",

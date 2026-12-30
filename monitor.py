@@ -2,8 +2,10 @@
 to Telegram and, as a backup, to email through GitHub Issues.
 Settings come from GitHub Secrets: TELEGRAM_TOKEN and TELEGRAM_CHAT_ID."""
 import csv, hashlib, json, os, re, shutil, subprocess, sys, tempfile, time
+import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit
 
 import requests
@@ -25,6 +27,10 @@ MEDICAL = re.compile(
     r"choice fill|prospectus|domicile|admission", re.I)
 VAGUE = re.compile(r"^(click here|here|view|download|open|read more|more|pdf|new|link|"
                    r"details?|accessible version.*|view\s*/?\s*download)?[\s.:»>()\d.kmb]*$", re.I)
+NOISE = re.compile(r"visitors?\s*(count(er)?|number|no\.?)?\s*[:\-–]*\s*\d{2,}|\bhits?\s*(count|:)|(current|server)\s*(date|time)|"
+                   r"last\s*(updated?|reviewed|modified)", re.I)      # counters and clocks, not notices
+ALIAS = {"Jammu and Kashmir": "jammu|j&k|jkbopee|kashmir", "Karnataka": "karnataka|\\bkea\\b",
+         "Uttarakhand": "uttarakhand|hnbumu", "Andaman and Nicobar Islands": "andaman|aniims"}
 SKIP = re.compile(r"^(mailto:|tel:|whatsapp:|data:)", re.I)
 SESSION = {"sid", "phpsessid", "jsessionid", "sessionid", "session", "_", "t", "ts", "ver", "v", "rand"}
 
@@ -104,7 +110,7 @@ def read_items(html, base, read_text):
             text = text or link.rsplit("/", 1)[-1]
         items.setdefault(k, (k, text[:300], link))
         # the same address re-used for a new, clearly titled notice
-        if not script and len(text) >= 25 and MEDICAL.search(text):
+        if not script and len(text) >= 25 and MEDICAL.search(text) and not NOISE.search(text):
             k2 = key("both:" + url_key + text.lower())
             items.setdefault(k2, (k2, text[:300], link))
     if read_text:
@@ -112,13 +118,40 @@ def read_items(html, base, read_text):
             if el.find(["li", "tr", "p", "div", "table", "a"]):
                 continue
             text = clean(el.get_text(" "))
-            if 20 <= len(text) <= 400 and MEDICAL.search(text):
+            if 20 <= len(text) <= 400 and MEDICAL.search(text) and not NOISE.search(text):
                 k = key("text:" + text.lower())
                 items.setdefault(k, (k, text[:300], base))
     return list(items.values())
 
 
+def read_news(site):
+    """Recent headlines about one state, for states whose official site cannot be opened."""
+    r = requests.get(site["url"], headers={"User-Agent": UA}, timeout=(12, 30))
+    if r.status_code >= 400:
+        raise RuntimeError(f"news search answered {r.status_code}")
+    about = re.compile(ALIAS.get(site["state"], re.escape(site["state"])), re.I)
+    limit, out = datetime.now(timezone.utc) - timedelta(days=4), []
+    for it in ET.fromstring(r.content).iter("item"):
+        t, link = clean(it.findtext("title")), clean(it.findtext("link"))
+        try:
+            when = parsedate_to_datetime(it.findtext("pubDate"))
+        except (TypeError, ValueError):
+            continue
+        if when.tzinfo is None:
+            when = when.replace(tzinfo=timezone.utc)
+        pg_only = re.search(r"\bPG\b|NExT|\bMDS\b", t) and not re.search(r"\bUG\b|MBBS", t)
+        if when >= limit and link.startswith("http") and about.search(t) and \
+                re.search(r"neet|mbbs|medical|counsell?ing", t, re.I) and not pg_only:
+            out.append((key("text:" + t.lower()), t[:300], link))
+    return out
+
+
 def check(site):
+    if "/rss/" in site["url"]:
+        try:
+            return read_news(site), None
+        except Exception as e:
+            return [], "news search failed: " + (str(e)[:60] if isinstance(e, RuntimeError) else type(e).__name__)
     errors, best = [], []
     for reader in (by_request, by_chrome):
         try:

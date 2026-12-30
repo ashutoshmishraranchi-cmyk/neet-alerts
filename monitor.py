@@ -29,6 +29,24 @@ VAGUE = re.compile(r"^(click here|here|view|download|open|read more|more|pdf|new
                    r"details?|accessible version.*|view\s*/?\s*download)?[\s.:»>()\d.kmb]*$", re.I)
 NOISE = re.compile(r"visitors?\s*(count(er)?|number|no\.?)?\s*[:\-–]*\s*\d{2,}|\bhits?\s*(count|:)|(current|server)\s*(date|time)|"
                    r"last\s*(updated?|reviewed|modified)", re.I)      # counters and clocks, not notices
+PG = re.compile(r"neet[\s(\-]*(pg|ss|mds)\b|\bpg\b|\bpgmeb\b|post[\s-]?graduate|\bm\.?d\.?\s*[/,&]\s*m\.?s\b|\bdnb\b|\bmds\b|"
+                r"\bd\.?m\.?\s*[/,&]\s*m\.?ch|super[\s-]?special|\bdrnb\b|स्नातकोत्तर", re.I)
+UG = re.compile(r"\bug\b|\bugmeb\b|mbbs|under[\s-]?graduate|एमबीबीएस", re.I)
+MBBS = re.compile(r"mbbs|एमबीबीएस|(?<!para )(?<!para-)(?<!para)\bmedical\b", re.I)
+OTHER = re.compile(r"nursing|para[\s-]?medical|polytechnic|agricultur|\bb\.?\s?ed\b|\bll\.?[bm]\b|\blaw\b|engineering|"
+                   r"pharm|\bmba\b|\bmca\b|\biti\b|diploma|\bgnm\b|\banm\b|veterinary|b\.?v\.?sc|\bjee\b|\bcuet\b|"
+                   r"\bpilot\b|architecture|b\.?\s?tech|ugc[\s-]?net|csir|cmat|swayam|ayush|homoeo|ayurved|unani|\bbams\b|"
+                   r"\bbhms\b|\bbums\b|\bbnys\b|\bbds\b|dental|physiotherap|\bbpt\b|\bb\.?\s?sc\b|\bm\.?\s?sc\b|ph\.?\s?d\b|"
+                   r"\bfmge\b|ए०एन०एम|जी०एन०एम|नर्सिंग", re.I)
+NOT_ADMISSION = re.compile(r"recruit|\btenders?\b|quotation|auction|walk[\s-]?in|engagement of|medical officer|"
+                           r"faculty position|senior resident|junior resident|empanel", re.I)
+COUNSEL = re.compile(r"neet|counsell?ing|allot|merit list|seat matrix|stray|mop[\s-]?up|central pool|choice fill|"
+                     r"vacant seat|काउंसिलिंग|काउंसलिंग|नीट", re.I)
+STRICT = ("nta.ac.in", "nmc.org.in")      # cover many subjects: must clearly say NEET, UG or MBBS
+START_DATE = os.environ.get("START_DATE", "2026-12-31")     # nothing dated earlier is ever shared
+OLD_DAYS = 15            # a "new" link whose own date is older than this is left out
+RULES = 3                # raise when the way items are recognised changes
+MONTHS = "jan feb mar apr may jun jul aug sep oct nov dec".split()
 ALIAS = {"Jammu and Kashmir": "jammu|j&k|jkbopee|kashmir", "Karnataka": "karnataka|\\bkea\\b",
          "Uttarakhand": "uttarakhand|hnbumu", "Andaman and Nicobar Islands": "andaman|aniims"}
 SKIP = re.compile(r"^(mailto:|tel:|whatsapp:|data:)", re.I)
@@ -48,6 +66,87 @@ def norm_url(u):
     q = urlencode([(k, v) for k, v in parse_qsl(p.query) if k.lower() not in SESSION])
     path = re.sub(r";jsessionid=[^/?]*", "", p.path, flags=re.I).rstrip("/")
     return re.sub(r"^www\.", "", p.netloc.lower()) + path + ("?" + q if q else "")
+
+
+NAV = re.compile(r"^(skip to .*|site\s?map|screen reader.*|help|home|faqs?|contact( us)?|about( us)?|log\s?in|sign in|"
+                 r"feedback|disclaimer|privacy.*|terms.*|copyright.*|archives?|it help desk|a[+-]?|english|hindi|हिन्दी|हिंदी)$", re.I)
+
+
+def tidy(title):
+    """Drop decorations such as '(PDF, 1.1 MB)' and 'New!' that come and go around the same notice."""
+    t = re.sub(r"[(\[]?\s*pdf\s*,?\s*[\d.]+\s*(kb|mb)\s*[)\]]?", " ", title, flags=re.I)
+    return clean(re.sub(r"\bnew\s*!", " ", t, flags=re.I))
+
+
+def unwrap(link):
+    """A viewer page such as /document-viewer?file=<address> stands for the document itself."""
+    for name, value in parse_qsl(urlsplit(link).query):
+        if name.lower() in ("file", "url", "pdf", "src", "doc") and value.startswith(("http://", "https://")):
+            return value
+    return link
+
+
+def latest_date(s):
+    """Newest date written in the text, or None."""
+    found = [(y, m, d) for d, m, y in re.findall(r"(?<!\d)(\d{1,2})\s*[./-]\s*(\d{1,2})\s*[./-]\s*(20\d\d)(?!\d)", s)]
+    found += [("20" + y, m, d) for d, m, y in
+              re.findall(r"(?<![\d./-])(\d{1,2})[./-](\d{1,2})[./-](2\d)(?![\d./-]*\d)", s)]
+    found += re.findall(r"(?<!\d)(20\d\d)[-/](\d{1,2})[-/](\d{1,2})(?!\d)", s)
+    found += re.findall(r"(?<!\d)(20[2-4]\d)([01]\d)([0-3]\d)(?=\d{6}|\D|$)", s)
+    mon = r"(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*"
+    found += [(y, MONTHS.index(m.lower()) + 1, d) for d, m, y in
+              re.findall(r"(?<!\d)(\d{1,2})(?:st|nd|rd|th)?[\s,.-]*" + mon + r"[\s,.-]*(20\d\d)", s, re.I)]
+    found += [(y, MONTHS.index(m.lower()) + 1, d) for m, d, y in
+              re.findall(r"\b" + mon + r"[\s.]*(\d{1,2})(?:st|nd|rd|th)?[\s,]+(20\d\d)", s, re.I)]
+    good = []
+    for y, m, d in found:
+        try:
+            good.append(datetime(int(y), int(m), int(d), tzinfo=IST))
+        except ValueError:
+            pass
+    return max(good) if good else None
+
+
+def around(a, enough):
+    """Smallest surrounding text of a link that satisfies `enough`, without swallowing its neighbours."""
+    el = a
+    for _ in range(5):
+        el = el.parent
+        if el is None or el.name in ("body", "html", "[document]") or len(el.find_all("a", href=True)) > 2:
+            return ""
+        text = clean(el.get_text(" "))
+        if len(text) > 600:
+            return ""
+        if enough(text):
+            return text
+    return ""
+
+
+def before_start(title, link, when=None):
+    """True if every date we can find for this notice is earlier than START_DATE."""
+    dates = [d for d in (latest_date(title), latest_date(link), when) if d]
+    return bool(dates) and max(dates) < datetime.fromisoformat(START_DATE).replace(tzinfo=IST)
+
+
+def hold_back(site, title, link, when, now):
+    """Reason for leaving an item out, or None to send it. Only UG MBBS admission is wanted."""
+    dates = [d for d in (latest_date(title), latest_date(link), when) if d]
+    when = max(dates) if dates else None
+    if when and now - when > timedelta(days=OLD_DAYS):
+        return "old notice shown again"
+    if NOT_ADMISSION.search(title):
+        return "job or tender"
+    if PG.search(title) and not UG.search(title):
+        return "PG, not UG"
+    if OTHER.search(title) and not MBBS.search(title):
+        return "other course"
+    if re.sub(r"^www\.", "", urlsplit(site["url"]).netloc) in STRICT:
+        return None if UG.search(title) or re.search("neet", title, re.I) else "not about NEET UG or MBBS"
+    if site["alerts"] == "medical":
+        unreadable = VAGUE.match(title) and re.search(r"\.pdf|download|notice", link, re.I)
+        if not (unreadable or UG.search(title) or MBBS.search(title) or COUNSEL.search(title)):
+            return "not about MBBS admission"
+    return None
 
 
 # ---------- reading pages ----------
@@ -77,27 +176,32 @@ def by_chrome(url):
 
 
 def read_items(html, base, read_text):
-    """Return a list of (keys, title, link); an item is new only if none of its keys is known."""
+    """Return a list of (key, title, link, date, address key)."""
     soup = BeautifulSoup(html, "html.parser")
     title = clean(soup.title.get_text()) if soup.title else ""
     if re.search(r"access denied|forbidden|just a moment|attention required|captcha", title, re.I):
         raise RuntimeError("site blocked the check")
     for t in soup(["script", "style", "noscript"]):
         t.decompose()
-    items = {}
+    items, aliases = {}, {}
     for a in soup.find_all("a", href=True):
         href = a["href"].strip()
         if SKIP.match(href):
             continue
         text = clean(a.get_text(" ")) or clean(a.get("title"))
         if VAGUE.match(text):
-            row = a.find_parent(["tr", "li"])
-            text = clean(row.get_text(" "))[:300] if row else (clean(a.get("title")) or text)
+            text = (around(a, lambda x: len(x) >= 25 and not VAGUE.match(x)) or
+                    clean(a.get("title")) or text)[:300]
+        text = tidy(text)
+        if NAV.match(text):
+            continue
         script = href.startswith("#") or href.lower().startswith("javascript")
         try:
             link = base if script else urljoin(base, href)
             if not link.startswith("http"):
                 continue
+            raw = key("url:" + norm_url(link))
+            link = unwrap(link)
             url_key = norm_url(link)
         except ValueError:
             continue
@@ -108,11 +212,16 @@ def read_items(html, base, read_text):
         else:
             k = key("url:" + url_key)
             text = text or link.rsplit("/", 1)[-1]
-        items.setdefault(k, (k, text[:300], link))
+        when = latest_date(text) or latest_date(around(a, latest_date)) or latest_date(link)
+        parent = () if script else (raw, k)
+        items.setdefault(k, (k, text[:300], link, when, parent))
+        if len(text) >= 25 and latest_date(text):      # same dated title = same notice, whatever its address
+            aliases[k] = key("dated:" + re.sub(r"\W+", "", text.lower()))
         # the same address re-used for a new, clearly titled notice
         if not script and len(text) >= 25 and MEDICAL.search(text) and not NOISE.search(text):
             k2 = key("both:" + url_key + text.lower())
-            items.setdefault(k2, (k2, text[:300], link))
+            aliases[k2] = aliases.get(k, "")
+            items.setdefault(k2, (k2, text[:300], link, when, parent))
     if read_text:
         for el in soup.find_all(["li", "tr", "p", "marquee", "h2", "h3", "h4", "h5", "td", "span", "div"]):
             if el.find(["li", "tr", "p", "div", "table", "a"]):
@@ -120,8 +229,8 @@ def read_items(html, base, read_text):
             text = clean(el.get_text(" "))
             if 20 <= len(text) <= 400 and MEDICAL.search(text) and not NOISE.search(text):
                 k = key("text:" + text.lower())
-                items.setdefault(k, (k, text[:300], base))
-    return list(items.values())
+                items.setdefault(k, (k, text[:300], base, latest_date(text), ()))
+    return [i + (aliases.get(i[0], ""),) for i in items.values()]
 
 
 def read_news(site):
@@ -142,7 +251,7 @@ def read_news(site):
         pg_only = re.search(r"\bPG\b|NExT|\bMDS\b", t) and not re.search(r"\bUG\b|MBBS", t)
         if when >= limit and link.startswith("http") and about.search(t) and \
                 re.search(r"neet|mbbs|medical|counsell?ing", t, re.I) and not pg_only:
-            out.append((key("text:" + t.lower()), t[:300], link))
+            out.append((key("text:" + t.lower()), t[:300], link, when, (), ""))
     return out
 
 
@@ -269,7 +378,7 @@ def messages(site, new):
 def main():
     with open("sites.csv", encoding="utf-8-sig", newline="") as f:
         sites = [{k: (v or "").strip() for k, v in row.items() if k} for row in csv.DictReader(f)]
-    state = {"seen": {}, "queue": [], "filtered": [], "status": {}, "last_report": "", "report_issue": None}
+    state = {"seen": {}, "queue": [], "filtered": [], "status": {}, "last_report": "", "report_issue": None, "rules": {}}
     first = not os.path.exists(STATE_FILE)
     if not first:
         with open(STATE_FILE, encoding="utf-8") as f:
@@ -290,21 +399,33 @@ def main():
         state["status"].pop(url, None)
         print("ok       ", name, "|", len(items), "items")
         known = state["seen"].get(url)
-        keys = [k for k, _, _ in items]
+        keys = [i[0] for i in items]
+        relearn = state["rules"].get(url) != RULES      # rules changed: do not re-announce known links
+        state["rules"][url] = RULES
         if known is None:                      # first successful visit: learn, don't alert
-            state["seen"][url] = keys
+            state["seen"][url] = list(dict.fromkeys(keys + [i[5] for i in items if i[5]]))
             continue
         kset, new, told = set(known), [], set()
-        for k, t, link in items:
-            if k in kset:
+        for k, t, link, when, parent, dated in items:
+            same = dated and dated in kset                 # already announced under another address
+            for x in (k, dated):
+                if x and x not in kset and x not in state["seen"][url]:
+                    state["seen"][url].append(x)
+            if k in kset or same:
                 continue
-            state["seen"][url].append(k)
+            if relearn and (not parent or any(x in kset for x in parent)):
+                continue
             if (t, link) in told:
                 continue
             told.add((t, link))
-            if site["alerts"] == "medical" and not MEDICAL.search(t + " " + link):
-                state["filtered"].append([name, t[:160], link])
+            if before_start(t, link, when):
+                continue
+            why = hold_back(site, t, link, when, now)
+            if why:
+                print("   left out |", name, "|", why, "|", t[:110])      # visible only in the run log
             else:
+                if VAGUE.match(t):
+                    t = "New notice (title not readable, please open)"
                 new.append((k, t, link))
         if new:
             total += len(new)
@@ -319,6 +440,7 @@ def main():
         names = ", ".join(dict.fromkeys(s["state"] for s, _ in alerts))
         github("POST", "issues", {"title": f"NEET alert: {names}"[:200], "body": "\n".join(body)[:60000]})
 
+    state["filtered"] = []
     bad = [s for s in sites if s["url"] in state["status"]]
     today = now.strftime("%Y-%m-%d")
     manual = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
@@ -332,9 +454,6 @@ def main():
         body = [f"{owner()} daily report, {now:%d %b %Y, %I:%M %p} IST", f"\nPages read: {good} of {len(sites)}"]
         body += [f"- **{safe(s['state'])} – {safe(s['authority'])}** {s['url']}  \n  "
                  f"{safe(state['status'][s['url']]['why'])} (since {state['status'][s['url']]['since']})" for s in bad]
-        if state["filtered"]:
-            body.append("\nNew links that did not look medical (not sent to Telegram):")
-            body += [f"- {safe(n)}: {safe(t)} {l}" for n, t, l in state["filtered"][:150]]
         body = "\n".join(body)[:60000]
         num = state["report_issue"]
         done = num and github("POST", f"issues/{num}/comments", {"body": body})

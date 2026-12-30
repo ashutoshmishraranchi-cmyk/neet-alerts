@@ -3487,7 +3487,8 @@
 "4a721040abf969",
 "d5c5eb80c00f59",
 "e630f1aead8ef2",
-"782351be3822f2"
+"782351be3822f2",
+"0e83146df8809d"
 ],
 "https://ipu.admissions.nic.in/": [
 "d6e6b8f1a078fe",
@@ -8905,20 +8906,7 @@
 "42b8aa6d7e8cbf"
 ]
 },
-"queue": [
-{
-"text": "✅ NEET alert agent is running (30 Dec, 07:32 PM)\nPages read: 35 of 44\n⚠️ Could NOT read, please check yourself: Andaman and Nicobar Islands (Dept. of Higher Education (CCA); Assam (Directorate of Medical Educati); Haryana (DMER Haryana); Jammu and Kashmir (JKBOPEE); Karnataka (KEA); Manipur (DME medical counselling portal); Mizoram (Directorate of Higher and Tech); Rajasthan (Medical Education Department); Uttarakhand (HNB Medical Education Universi)",
-"tries": 2
-},
-{
-"text": "🔔 Dadra and Nagar Haveli and Daman and Diu – NAMO Medical admission portal\n\n• Maintained for NAMO Medical Education and Research Society, UT of Dadra and Nagar Haveli & Daman and Diu No. of Visitors : 320966\nhttps://namomeriadmission.in/\n",
-"tries": 1
-},
-{
-"text": "✅ NEET alert agent is running (30 Dec, 07:42 PM)\nPages read: 35 of 44\n⚠️ Could NOT read, please check yourself: Andaman and Nicobar Islands (Dept. of Higher Education (CCA); Assam (Directorate of Medical Educati); Haryana (DMER Haryana); Jammu and Kashmir (JKBOPEE); Karnataka (KEA); Manipur (DME medical counselling portal); Mizoram (Directorate of Higher and Tech); Rajasthan (Medical Education Department); Uttarakhand (HNB Medical Education Universi)",
-"tries": 1
-}
-],
+"queue": [],
 "filtered": [],
 "status": {
 "https://collegeadmission.andaman.gov.in/": {

@@ -1493,7 +1493,8 @@
 "7e7328715d9441",
 "e1fe8a2d23ee4c",
 "71de6dee361625",
-"76d16a9f46b269"
+"76d16a9f46b269",
+"2aaa8d9f8a1a8e"
 ],
 "https://www.nmc.org.in/": [
 "d57b7c074f62b7",
@@ -5680,7 +5681,10 @@
 "eeef70eeaf136c",
 "f9ae1ccdd7f98f",
 "669dc097159dc2",
-"502f558054344c"
+"502f558054344c",
+"38ba7b5478ea8a",
+"64b325fa5582b9",
+"6cd4df3502cbe7"
 ],
 "https://jceceb.jharkhand.gov.in/": [
 "8c304a378aaf78",
@@ -10607,7 +10611,7 @@
 "status": {
 "https://collegeadmission.andaman.gov.in/": {
 "since": "30 Dec 19:32",
-"why": "could not connect; Chrome could not open it"
+"why": "could not connect; Chrome: no reply in time"
 },
 "https://dme.assam.gov.in/": {
 "since": "30 Dec 19:32",

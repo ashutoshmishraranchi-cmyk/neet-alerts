@@ -10598,14 +10598,16 @@
 "https://news.google.com/rss/search?q=Karnataka%20KEA%20NEET%20UG%20counselling%20when%3A4d&hl=en-IN&gl=IN&ceid=IN:en": [],
 "https://news.google.com/rss/search?q=Manipur%20NEET%20UG%20counselling%20when%3A4d&hl=en-IN&gl=IN&ceid=IN:en": [],
 "https://news.google.com/rss/search?q=Mizoram%20NEET%20UG%20counselling%20when%3A4d&hl=en-IN&gl=IN&ceid=IN:en": [],
-"https://news.google.com/rss/search?q=Uttarakhand%20NEET%20UG%20counselling%20when%3A4d&hl=en-IN&gl=IN&ceid=IN:en": []
+"https://news.google.com/rss/search?q=Uttarakhand%20NEET%20UG%20counselling%20when%3A4d&hl=en-IN&gl=IN&ceid=IN:en": [
+"9c8bba6788bee0"
+]
 },
 "queue": [],
 "filtered": [],
 "status": {
 "https://collegeadmission.andaman.gov.in/": {
 "since": "30 Dec 19:32",
-"why": "could not connect; Chrome: no reply in time"
+"why": "could not connect; Chrome could not open it"
 },
 "https://dme.assam.gov.in/": {
 "since": "30 Dec 19:32",
@@ -10643,9 +10645,9 @@
 "since": "30 Dec 20:04",
 "why": "site answered 404"
 },
-"https://news.google.com/rss/search?q=Manipur%20NEET%20UG%20counselling%20when%3A4d&hl=en-IN&gl=IN&ceid=IN:en": {
-"since": "31 Dec 13:21",
-"why": "news search failed: news search answered 429"
+"https://bceceboard.bihar.gov.in/": {
+"since": "31 Dec 14:16",
+"why": "security certificate problem; Chrome could not open it"
 }
 },
 "last_report": "2026-12-31",

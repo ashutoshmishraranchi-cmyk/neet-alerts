@@ -10661,6 +10661,14 @@
 "https://www.hnbumu.ac.in/": {
 "since": "30 Dec 20:04",
 "why": "site answered 404"
+},
+"https://news.google.com/rss/search?q=Andaman%20NEET%20UG%20counselling%20when%3A4d&hl=en-IN&gl=IN&ceid=IN:en": {
+"since": "01 Jan 05:10",
+"why": "news search failed: news search answered 429"
+},
+"https://news.google.com/rss/search?q=JKBOPEE%20NEET%20UG%20counselling%20when%3A4d&hl=en-IN&gl=IN&ceid=IN:en": {
+"since": "01 Jan 05:10",
+"why": "news search failed: news search answered 429"
 }
 },
 "last_report": "2026-12-31",

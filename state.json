@@ -10634,9 +10634,17 @@
 "https://www.hnbumu.ac.in/": {
 "since": "30 Dec 20:04",
 "why": "site answered 404"
+},
+"https://fmsc.du.ac.in/": {
+"since": "31 Dec 08:59",
+"why": "could not connect; Chrome: no reply in time"
+},
+"https://news.google.com/rss/search?q=Assam%20NEET%20UG%20counselling%20when%3A4d&hl=en-IN&gl=IN&ceid=IN:en": {
+"since": "31 Dec 08:59",
+"why": "news search failed: news search answered 429"
 }
 },
-"last_report": "2026-12-30",
+"last_report": "2026-12-31",
 "report_issue": 1,
 "rules": {
 "https://neet.nta.nic.in/": 3,

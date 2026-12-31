@@ -10618,7 +10618,7 @@
 "status": {
 "https://collegeadmission.andaman.gov.in/": {
 "since": "30 Dec 19:32",
-"why": "could not connect; Chrome: no reply in time"
+"why": "could not connect; Chrome could not open it"
 },
 "https://dme.assam.gov.in/": {
 "since": "30 Dec 19:32",
@@ -10654,7 +10654,11 @@
 },
 "https://www.hnbumu.ac.in/": {
 "since": "30 Dec 20:04",
-"why": "site answered 404"
+"why": "could not connect; Chrome: no reply in time"
+},
+"https://amruhp.ac.in/": {
+"since": "31 Dec 20:09",
+"why": "could not connect; Chrome: no reply in time"
 }
 },
 "last_report": "2026-12-31",

@@ -1796,7 +1796,10 @@
 "bd1c6d44278632",
 "3a36388c0c5891",
 "f9dfc649bd673c",
-"8aca6aacb0f5ff"
+"8aca6aacb0f5ff",
+"db8676d4818a93",
+"771ad1de68045e",
+"033eb1f2b26c8b"
 ],
 "https://mcc.nic.in/ug-medical-counselling/": [
 "d6e6b8f1a078fe",
@@ -10602,7 +10605,7 @@
 "status": {
 "https://collegeadmission.andaman.gov.in/": {
 "since": "30 Dec 19:32",
-"why": "could not connect; Chrome could not open it"
+"why": "could not connect; Chrome: no reply in time"
 },
 "https://dme.assam.gov.in/": {
 "since": "30 Dec 19:32",
@@ -10640,8 +10643,8 @@
 "since": "30 Dec 20:04",
 "why": "site answered 404"
 },
-"https://news.google.com/rss/search?q=Mizoram%20NEET%20UG%20counselling%20when%3A4d&hl=en-IN&gl=IN&ceid=IN:en": {
-"since": "31 Dec 12:03",
+"https://news.google.com/rss/search?q=Manipur%20NEET%20UG%20counselling%20when%3A4d&hl=en-IN&gl=IN&ceid=IN:en": {
+"since": "31 Dec 13:21",
 "why": "news search failed: news search answered 429"
 }
 },

@@ -10317,7 +10317,10 @@
 "97e014fa060c85",
 "7dd1fcaf01b59b",
 "66be52a21e2fdd",
-"c9557ce6434bd4"
+"c9557ce6434bd4",
+"433c96d35f87be",
+"099d87d15101df",
+"0580b3d717fdf1"
 ],
 "https://trmcc.admissions.nic.in/": [
 "d6e6b8f1a078fe",
@@ -10636,6 +10639,10 @@
 "https://www.hnbumu.ac.in/": {
 "since": "30 Dec 20:04",
 "why": "site answered 404"
+},
+"https://news.google.com/rss/search?q=Mizoram%20NEET%20UG%20counselling%20when%3A4d&hl=en-IN&gl=IN&ceid=IN:en": {
+"since": "31 Dec 12:03",
+"why": "news search failed: news search answered 429"
 }
 },
 "last_report": "2026-12-31",

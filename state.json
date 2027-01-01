@@ -10738,7 +10738,11 @@
 },
 "https://www.hnbumu.ac.in/": {
 "since": "30 Dec 20:04",
-"why": "site answered 404"
+"why": "could not connect; Chrome: no reply in time"
+},
+"https://amruhp.ac.in/": {
+"since": "01 Jan 23:29",
+"why": "could not connect; Chrome: no reply in time"
 }
 },
 "last_report": "2027-01-01",

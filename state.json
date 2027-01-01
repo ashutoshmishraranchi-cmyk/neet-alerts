@@ -1498,7 +1498,8 @@
 "4ed28793157e0a",
 "1ef5ba4a0c7218",
 "dcdf0a53b76332",
-"36395eb3ab4a1e"
+"36395eb3ab4a1e",
+"14e5cf75eae2a9"
 ],
 "https://www.nmc.org.in/": [
 "d57b7c074f62b7",
@@ -6238,7 +6239,8 @@
 "484292191a52a5",
 "bf099f912bd4d9",
 "aa3cc45ea3b66f",
-"28ad0241a369db"
+"28ad0241a369db",
+"ec7a4f4448718d"
 ],
 "https://dme.mponline.gov.in/": [
 "29170a258e9af5",
@@ -10720,7 +10722,11 @@
 },
 "https://www.hnbumu.ac.in/": {
 "since": "30 Dec 20:04",
-"why": "site answered 404"
+"why": "could not connect; Chrome: no reply in time"
+},
+"https://amruhp.ac.in/": {
+"since": "01 Jan 16:21",
+"why": "could not connect; Chrome: no reply in time"
 }
 },
 "last_report": "2027-01-01",

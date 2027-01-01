@@ -6247,7 +6247,9 @@
 "ec7a4f4448718d",
 "3e80bb275cf5e8",
 "ddec1d94e85e9f",
-"fb4138f2098858"
+"fb4138f2098858",
+"db627135361d55",
+"131eeaf01486ce"
 ],
 "https://dme.mponline.gov.in/": [
 "29170a258e9af5",
@@ -6484,7 +6486,8 @@
 "e488e8afa62c7c",
 "f635392a642d2e",
 "11ea9af1831e7f",
-"ee263ecd7a0039"
+"ee263ecd7a0039",
+"6d89264930372c"
 ],
 "https://meghealth.gov.in/": [
 "36dc5203170f87",
@@ -10736,6 +10739,10 @@
 "https://www.hnbumu.ac.in/": {
 "since": "30 Dec 20:04",
 "why": "site answered 404"
+},
+"https://news.google.com/rss/search?q=Assam%20NEET%20UG%20counselling%20when%3A4d&hl=en-IN&gl=IN&ceid=IN:en": {
+"since": "01 Jan 19:08",
+"why": "news search failed: news search answered 429"
 }
 },
 "last_report": "2027-01-01",

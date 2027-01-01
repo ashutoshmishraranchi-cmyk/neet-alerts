@@ -3812,7 +3812,9 @@
 "5611f7cd5d8dac",
 "e1640e3b75d7ee",
 "1507680bd625b5",
-"9c23de4969d280"
+"9c23de4969d280",
+"17c572b919fc05",
+"aa2e294b05e7a7"
 ],
 "https://cgdme.in/": [
 "9ea9f0e24edb75",
@@ -4365,7 +4367,11 @@
 "6e990e2f332303",
 "da434df7e77a16",
 "9f3bb069ce71a9",
-"e92f0c09aa8e85"
+"e92f0c09aa8e85",
+"67ca0bff217f2e",
+"0aca33d3dfeca2",
+"d63f4bb756c481",
+"45e77736ad57b0"
 ],
 "https://fmsc.du.ac.in/": [
 "f69d9655bbf181",
@@ -10715,10 +10721,6 @@
 "https://www.hnbumu.ac.in/": {
 "since": "30 Dec 20:04",
 "why": "site answered 404"
-},
-"https://meghealth.gov.in/": {
-"since": "01 Jan 14:25",
-"why": "no reply in time; Chrome: no reply in time"
 }
 },
 "last_report": "2027-01-01",

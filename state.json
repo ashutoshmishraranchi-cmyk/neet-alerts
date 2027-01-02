@@ -10741,6 +10741,10 @@
 "https://www.hnbumu.ac.in/": {
 "since": "30 Dec 20:04",
 "why": "site answered 404"
+},
+"https://news.google.com/rss/search?q=Karnataka%20KEA%20NEET%20UG%20counselling%20when%3A4d&hl=en-IN&gl=IN&ceid=IN:en": {
+"since": "02 Jan 12:36",
+"why": "news search failed: news search answered 429"
 }
 },
 "last_report": "2027-01-02",
